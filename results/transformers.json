@@ -1,0 +1,200 @@
+{
+  "notebook": "02_transformers",
+  "smoke_test": false,
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1",
+    "transformers": "5.24.1",
+    "sentence-transformers": "6.3.0"
+  },
+  "device": "mps",
+  "data": {
+    "n_train": 26992,
+    "n_val": 4764,
+    "n_val_off": 920,
+    "n_test_texts": 3528
+  },
+  "frozen_embeddings": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "dimension": 384,
+    "normalized": true,
+    "c_grid": [
+      {
+        "C": 0.1,
+        "threshold": 0.3,
+        "macro_f1": 0.6958107920930909,
+        "val_auc": 0.7861577048364475
+      },
+      {
+        "C": 1.0,
+        "threshold": 0.32,
+        "macro_f1": 0.7062184205291426,
+        "val_auc": 0.7963005587476814
+      },
+      {
+        "C": 10.0,
+        "threshold": 0.3,
+        "macro_f1": 0.7056111002809966,
+        "val_auc": 0.7999410430710763
+      },
+      {
+        "C": 100.0,
+        "threshold": 0.29,
+        "macro_f1": 0.7032382606965975,
+        "val_auc": 0.7998588992444465
+      }
+    ],
+    "chosen_C": 1.0,
+    "embedding_time_s": 16.677675008773804,
+    "total_time_s": 17.736785888671875
+  },
+  "fine_tuning_settings": {
+    "epochs": 2,
+    "lr": 3e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "batch_size": 32,
+    "max_len": 128,
+    "scheduler": "none",
+    "seed": 470,
+    "threshold_selection": "validation macro-F1, grid 0.05-0.95 step 0.01"
+  },
+  "fine_tuning_runs": {
+    "distilbert": {
+      "model_name": "dbmdz/distilbert-base-turkish-cased",
+      "n_params": 68090114,
+      "train_loss_per_epoch": [
+        0.3431358292442705,
+        0.23470615178222973
+      ],
+      "epoch_times_s": [
+        119.38776779174805,
+        183.03267097473145
+      ],
+      "predict_time_s": 15.96143913269043,
+      "total_time_s": 320.1617588996887
+    },
+    "berturk": {
+      "model_name": "dbmdz/bert-base-turkish-cased",
+      "n_params": 110618882,
+      "train_loss_per_epoch": [
+        0.31233157242676457,
+        0.1995639573930634
+      ],
+      "epoch_times_s": [
+        258.1476731300354,
+        283.18056988716125
+      ],
+      "predict_time_s": 33.33591294288635,
+      "total_time_s": 576.196408033371
+    },
+    "xlmr": {
+      "model_name": "FacebookAI/xlm-roberta-base",
+      "n_params": 278045186,
+      "train_loss_per_epoch": [
+        0.4641627017640474,
+        0.377125228990905
+      ],
+      "epoch_times_s": [
+        337.0727708339691,
+        344.3641219139099
+      ],
+      "predict_time_s": 36.56988596916199,
+      "total_time_s": 721.1975479125977
+    }
+  },
+  "weekly_check": [
+    {
+      "model": "minilm_lr at C=10",
+      "weekly_f1": 0.706,
+      "this_run_f1": 0.7056,
+      "difference": -0.0004
+    },
+    {
+      "model": "distilbert",
+      "weekly_f1": 0.8019,
+      "this_run_f1": 0.8084,
+      "difference": 0.0065
+    }
+  ],
+  "validation_results": [
+    {
+      "name": "minilm_lr",
+      "family": "frozen_embeddings",
+      "setting": "MiniLM-L12 (384-d, frozen) + LR, C=1",
+      "threshold": 0.32,
+      "macro_f1": 0.7062184205291426,
+      "roc_auc": 0.7963005587476814,
+      "off_precision": 0.5286343612334802,
+      "off_recall": 0.5217391304347826,
+      "accuracy": 0.8178001679261125,
+      "tn": 3416,
+      "fp": 428,
+      "fn": 440,
+      "tp": 480,
+      "macro_f1_at_0.5": 0.6316260498482759
+    },
+    {
+      "name": "distilbert",
+      "family": "transformer",
+      "setting": "dbmdz/distilbert-base-turkish-cased, fine-tuned 2 epochs",
+      "threshold": 0.35,
+      "macro_f1": 0.8084368707155137,
+      "roc_auc": 0.9043688922318236,
+      "off_precision": 0.710161662817552,
+      "off_recall": 0.6684782608695652,
+      "accuracy": 0.8832913518052057,
+      "tn": 3593,
+      "fp": 251,
+      "fn": 305,
+      "tp": 615,
+      "macro_f1_at_0.5": 0.7959809281155692
+    },
+    {
+      "name": "berturk",
+      "family": "transformer",
+      "setting": "dbmdz/bert-base-turkish-cased, fine-tuned 2 epochs",
+      "threshold": 0.51,
+      "macro_f1": 0.8296940251214637,
+      "roc_auc": 0.9207330452879701,
+      "off_precision": 0.7665036674816625,
+      "off_recall": 0.6815217391304348,
+      "accuracy": 0.8984047019311503,
+      "tn": 3653,
+      "fp": 191,
+      "fn": 293,
+      "tp": 627,
+      "macro_f1_at_0.5": 0.8287453916290297
+    },
+    {
+      "name": "xlmr",
+      "family": "transformer",
+      "setting": "FacebookAI/xlm-roberta-base, fine-tuned 2 epochs",
+      "threshold": 0.3,
+      "macro_f1": 0.7639402151908548,
+      "roc_auc": 0.8659667239741212,
+      "off_precision": 0.602238046795524,
+      "off_recall": 0.6434782608695652,
+      "accuracy": 0.8490764063811923,
+      "tn": 3453,
+      "fp": 391,
+      "fn": 328,
+      "tp": 592,
+      "macro_f1_at_0.5": 0.7570850447699708
+    }
+  ],
+  "selection": {
+    "frozen_embeddings": {
+      "name": "minilm_lr",
+      "threshold": 0.32,
+      "val_macro_f1": 0.7062184205291426
+    },
+    "transformer": {
+      "name": "berturk",
+      "threshold": 0.51,
+      "val_macro_f1": 0.8296940251214637
+    }
+  }
+}

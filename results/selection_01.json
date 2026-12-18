@@ -1,0 +1,17 @@
+{
+  "pca100": {
+    "name": "pca_gb",
+    "threshold": 0.27,
+    "val_macro_f1": 0.6511390296008259
+  },
+  "textcnn": {
+    "name": "textcnn",
+    "threshold": 0.62,
+    "val_macro_f1": 0.6688945034867371
+  },
+  "tfidf_no_pca": {
+    "name": "tfidf_char_lr",
+    "threshold": 0.37,
+    "val_macro_f1": 0.7760091882020079
+  }
+}

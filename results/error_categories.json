@@ -1,0 +1,136 @@
+{
+  "notebook": "04_error_categories",
+  "model": "berturk",
+  "split": "validation",
+  "n_rows": 80,
+  "n_changed_by_me": 12,
+  "borderline_ids": [
+    "10694"
+  ],
+  "counts": {
+    "explicit_profanity": {
+      "false_negative": 4,
+      "false_positive": 0,
+      "total": 4
+    },
+    "obfuscated_profanity": {
+      "false_negative": 3,
+      "false_positive": 0,
+      "total": 3
+    },
+    "implicit_insult": {
+      "false_negative": 14,
+      "false_positive": 0,
+      "total": 14
+    },
+    "identity_attack": {
+      "false_negative": 4,
+      "false_positive": 0,
+      "total": 4
+    },
+    "sarcasm_irony": {
+      "false_negative": 7,
+      "false_positive": 4,
+      "total": 11
+    },
+    "political_or_group_criticism": {
+      "false_negative": 3,
+      "false_positive": 9,
+      "total": 12
+    },
+    "trigger_word_harmless_use": {
+      "false_negative": 0,
+      "false_positive": 8,
+      "total": 8
+    },
+    "negative_tone_no_target": {
+      "false_negative": 0,
+      "false_positive": 4,
+      "total": 4
+    },
+    "label_doubtful": {
+      "false_negative": 5,
+      "false_positive": 14,
+      "total": 19
+    },
+    "unclear": {
+      "false_negative": 0,
+      "false_positive": 1,
+      "total": 1
+    }
+  },
+  "changes": [
+    {
+      "id": "34523",
+      "error_type": "false_negative",
+      "proposed_category": "quoted_insult",
+      "final_category": "political_or_group_criticism"
+    },
+    {
+      "id": "34197",
+      "error_type": "false_negative",
+      "proposed_category": "political_or_group_criticism",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "23808",
+      "error_type": "false_negative",
+      "proposed_category": "label_doubtful",
+      "final_category": "identity_attack"
+    },
+    {
+      "id": "10694",
+      "error_type": "false_negative",
+      "proposed_category": "label_doubtful",
+      "final_category": "identity_attack"
+    },
+    {
+      "id": "22823",
+      "error_type": "false_negative",
+      "proposed_category": "implicit_insult",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "41502",
+      "error_type": "false_negative",
+      "proposed_category": "implicit_insult",
+      "final_category": "obfuscated_profanity"
+    },
+    {
+      "id": "25172",
+      "error_type": "false_positive",
+      "proposed_category": "trigger_word_harmless_use",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "24752",
+      "error_type": "false_positive",
+      "proposed_category": "trigger_word_harmless_use",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "25320",
+      "error_type": "false_positive",
+      "proposed_category": "trigger_word_harmless_use",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "32695",
+      "error_type": "false_positive",
+      "proposed_category": "political_or_group_criticism",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "39727",
+      "error_type": "false_positive",
+      "proposed_category": "political_or_group_criticism",
+      "final_category": "label_doubtful"
+    },
+    {
+      "id": "22909",
+      "error_type": "false_positive",
+      "proposed_category": "trigger_word_harmless_use",
+      "final_category": "label_doubtful"
+    }
+  ]
+}

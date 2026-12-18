@@ -1,0 +1,6 @@
+# The official data archive is downloaded by the notebooks when missing.
+data/offenseval2020-turkish.zip
+report/build/
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/

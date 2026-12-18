@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\caption{Validation results of all models (4,764 tweets, 920 OFF). The threshold is the OFF-probability cut-off chosen on validation. OFF P and OFF R are the precision and recall of the OFF class. Bold: the best model of each family by validation macro-F1; only these five were scored on the test set. $^\dagger$: rerun of a weekly model; its macro-F1 equals the weekly value (week in brackets). Always predicting NOT gives 0.4466 macro-F1.}
+\label{tab:validation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllccccc}
+\toprule
+Model & Features & Selected setting & & Thr. & Macro-F1 & ROC-AUC & OFF P & OFF R \\
+\midrule
+\multicolumn{9}{l}{\textit{(a) Word TF-IDF 1--2-grams (5k) $\rightarrow$ PCA-100 (weekly pipeline)}} \\
+kNN$^\dagger$ & PCA-100 & $k$=201, distance & (U2) & 0.21 & 0.6011 & 0.6570 & 0.3318 & 0.4641 \\
+kNN, wider grid & PCA-100 & $k$=301, distance &  & 0.22 & 0.6054 & 0.6578 & 0.3650 & 0.3587 \\
+Logistic regression$^\dagger$ & PCA-100 & $C$=100 & (U3) & 0.30 & 0.6158 & 0.6943 & 0.4444 & 0.2957 \\
+Decision tree$^\dagger$ & PCA-100 & depth 5, balanced & (U4) & 0.59 & 0.5802 & 0.6182 & 0.3294 & 0.3043 \\
+Random forest$^\dagger$ & PCA-100 & 400 trees & (U5) & 0.28 & 0.6069 & 0.6704 & 0.3592 & 0.3826 \\
+\textbf{Gradient boosting$^\dagger$} & PCA-100 & lr 0.03, iter.\ 400 & (U5) & 0.27 & \textbf{0.6511} & 0.7146 & 0.4565 & 0.4054 \\
+Linear SVM$^\dagger$ & PCA-100, standardised & $C$=0.1, balanced & (U6) & 0.55 & 0.6141 & 0.6983 & 0.4051 & 0.3293 \\
+MLP$^\dagger$ & PCA-100, standardised & 128--64, dropout 0.2, best epoch 7 & (U7) & 0.60 & 0.6359 & 0.7097 & 0.4332 & 0.3772 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{(b) TF-IDF without PCA}} \\
+kNN & word 1--2-gram, 5k & $k$=401, uniform &  & 0.22 & 0.6648 & 0.7512 & 0.5055 & 0.3978 \\
+Logistic regression & word 1--2-gram, 5k & $C$=10 &  & 0.43 & 0.7163 & 0.7892 & 0.6290 & 0.4533 \\
+Linear SVM & word 1--2-gram, 5k & $C$=0.1, balanced &  & 0.54 & 0.7105 & 0.8003 & 0.5537 & 0.5043 \\
+Gradient boosting & word 1--2-gram, 5k & lr 0.03, iter.\ 360 &  & 0.24 & 0.7021 & 0.7776 & 0.5137 & 0.5283 \\
+Logistic regression & word 1--2-gram, 100k & $C$=1 &  & 0.29 & 0.7237 & 0.8222 & 0.6040 & 0.4957 \\
+\textbf{Logistic regression} & char 2--5-gram, 100k & $C$=10 &  & 0.37 & \textbf{0.7760} & 0.8731 & 0.6740 & 0.5978 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{(c) CNN on token sequences}} \\
+\textbf{TextCNN} & token ids, len.\ 64 & widths 3/4/5$\times$100, dropout 0.5, best epoch 2 &  & 0.62 & \textbf{0.6689} & 0.7600 & 0.4937 & 0.4250 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{(d) Frozen sentence embeddings}} \\
+\textbf{MiniLM + LR} & frozen 384-d embedding & $C$=1 &  & 0.32 & \textbf{0.7062} & 0.7963 & 0.5286 & 0.5217 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{(e) Fine-tuned Transformers (2 epochs)}} \\
+DistilBERT-tr & subword tokens, len.\ 128 & dbmdz cased &  & 0.35 & 0.8084 & 0.9044 & 0.7102 & 0.6685 \\
+XLM-R base & subword tokens, len.\ 128 & multilingual &  & 0.30 & 0.7639 & 0.8660 & 0.6022 & 0.6435 \\
+\textbf{BERTurk} & subword tokens, len.\ 128 & dbmdz cased &  & 0.51 & \textbf{0.8297} & 0.9207 & 0.7665 & 0.6815 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

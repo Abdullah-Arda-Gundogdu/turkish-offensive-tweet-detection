@@ -1,0 +1,12 @@
+{
+  "frozen_embeddings": {
+    "name": "minilm_lr",
+    "threshold": 0.32,
+    "val_macro_f1": 0.7062184205291426
+  },
+  "transformer": {
+    "name": "berturk",
+    "threshold": 0.51,
+    "val_macro_f1": 0.8296940251214637
+  }
+}

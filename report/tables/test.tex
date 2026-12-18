@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Official test set (3,528 tweets, 716 OFF), read once. Each model uses its validation threshold. CI: 95\% percentile bootstrap interval of the test macro-F1 (1,000 resamples, the same resamples for all models). Always predicting NOT gives 0.4435 macro-F1 on the test set.}
+\label{tab:test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+Model (family) & Thr. & Val.\ F1 & \textbf{Test F1} & 95\% CI & ROC-AUC & OFF P & OFF R & TN & FP & FN & TP \\
+\midrule
+BERTurk (e) & 0.51 & 0.8297 & \textbf{0.8079} & [0.7902, 0.8243] & 0.9195 & 0.7373 & 0.6466 & 2647 & 165 & 253 & 463 \\
+Char n-gram LR (b) & 0.37 & 0.7760 & \textbf{0.7642} & [0.7453, 0.7797] & 0.8614 & 0.6722 & 0.5698 & 2613 & 199 & 308 & 408 \\
+MiniLM + LR (d) & 0.32 & 0.7062 & \textbf{0.6977} & [0.6778, 0.7167] & 0.8007 & 0.5312 & 0.4986 & 2497 & 315 & 359 & 357 \\
+TextCNN (c) & 0.62 & 0.6689 & \textbf{0.6753} & [0.6565, 0.6952] & 0.7703 & 0.5203 & 0.4302 & 2528 & 284 & 408 & 308 \\
+PCA-100 GB (a) & 0.27 & 0.6511 & \textbf{0.6375} & [0.6188, 0.6572] & 0.6857 & 0.4553 & 0.3701 & 2495 & 317 & 451 & 265 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
